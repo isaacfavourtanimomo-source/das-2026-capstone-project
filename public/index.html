@@ -1,68 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Event Ticketing</title>
-    <link rel="stylesheet" href="/css/styles.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="/">Event Ticketing</a>
-      <nav>
-        <a href="/docs">API docs</a>
-        <span id="user-info"></span>
-        <a id="login-link" href="/login.html">Log in</a>
-        <button id="logout-btn" type="button" style="display:none">Log out</button>
-      </nav>
-    </header>
-    <main>
-      <h1>Find an event</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group 70 Events - Find an event</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0f12;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .site-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#1a1a1f;border-bottom:1px solid #2a2a32;position:sticky;top:0;z-index:10}
+  .brand{font-size:22px;font-weight:800;color:#f59e0b;text-decoration:none}
+  nav{display:flex;gap:16px;align-items:center;font-size:14px}
+  nav a{color:#fff;text-decoration:none}
+  #logout-btn{background:#f59e0b;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:34px;margin-bottom:6px}
+  .subtitle{color:#a1a1aa;margin-bottom:24px}
+  .filters{display:flex;flex-wrap:wrap;gap:12px;background:#1a1a1f;border:1px solid #2a2a32;border-radius:14px;padding:16px;margin-bottom:28px}
+  .field{flex:1;min-width:160px}
+  .field label{display:block;font-size:13px;color:#a1a1aa;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#0f0f12;color:#fff}
+  .primary{background:#f59e0b;color:#000;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;align-self:flex-end}
+  .event-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .event-card{background:#1a1a1f;border:1px solid #2a2a32;border-radius:16px;overflow:hidden}
+  .event-card img{width:100%;height:180px;object-fit:cover;display:block}
+  .event-body{padding:16px}
+  .event-body h3{font-size:18px;margin-bottom:6px}
+  .event-body p{color:#a1a1aa;font-size:14px;line-height:1.5}
+  .price{color:#f59e0b;font-weight:800;margin-top:10px;font-size:16px}
+  .book{width:100%;margin-top:12px;background:#f59e0b;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+  .status{color:#a1a1aa;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">🎟️ Group 70 Events</a>
+  <nav>
+    <span id="user-info"></span>
+    <a id="login-link" href="/login.html">Log in</a>
+    <button id="logout-btn" type="button" style="display:none">Log out</button>
+  </nav>
+</header>
+<main>
+  <h1>Find an event</h1>
+  <p class="subtitle">Concerts, conferences & parties near you — book in seconds.</p>
 
-      <form id="filters" class="filters">
-        <div class="field">
-          <label for="q">Search events</label>
-          <input id="q" name="q" type="search" placeholder="Title or venue">
-        </div>
-        <div class="field">
-          <label for="city">City</label>
-          <select id="city" name="city"><option value="">All cities</option></select>
-        </div>
-        <div class="field">
-          <label for="maxPrice">Maximum price (₦)</label>
-          <input id="maxPrice" name="maxPrice" type="number" min="0" step="100" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="sort">Sort by</label>
-          <select id="sort" name="sort">
-            <option value="date">Date</option>
-            <option value="price">Price</option>
-            <option value="availability">Availability</option>
-          </select>
-        </div>
-        <button type="submit" class="primary">Apply</button>
-      </form>
+  <form id="filters" class="filters">
+    <div class="field"><label for="q">Search events</label><input id="q" name="q" type="search" placeholder="Title or venue"></div>
+    <div class="field"><label for="city">City</label><select id="city" name="city"><option value="">All cities</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
+    <div class="field"><label for="maxPrice">Maximum price (₦)</label><input id="maxPrice" name="maxPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 10000"></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="date">Date</option><option value="price">Price</option><option value="availability">Availability</option></select></div>
+    <button type="submit" class="primary">Apply</button>
+  </form>
 
-      <p id="status" role="status" class="status"></p>
-      <ul id="events" class="event-list"></ul>
-    </main>
-    <script type="module" src="/js/pages/home.js"></script>
-    <script type="module">
-      import { getCurrentUser, isLoggedIn, logout } from '/js/api.js';
-      const loginLink = document.getElementById('login-link');
-      const logoutBtn = document.getElementById('logout-btn');
-      const userInfo = document.getElementById('user-info');
+  <p id="status" role="status" class="status"></p>
+  <ul id="events" class="event-list"></ul>
+</main>
 
-      if (isLoggedIn()) {
-        const user = getCurrentUser();
-        loginLink.style.display = 'none';
-        logoutBtn.style.display = 'inline-block';
-        if (user) userInfo.textContent = `Hi, ${user.name || user.email} • `;
-        logoutBtn.addEventListener('click', () => {
-          logout();
-          window.location.reload();
-        });
-      }
-    </script>
-  </body>
-  </html>
+<script>
+  // Header login state - works with new login.html
+  const loginLink = document.getElementById('login-link');
+  const logoutBtn = document.getElementById('logout-btn');
+  const userInfo = document.getElementById('user-info');
+  const currentUser = JSON.parse(localStorage.getItem('g70_current_user') || 'null');
+  if (currentUser) {
+    loginLink.style.display = 'none';
+    logoutBtn.style.display = 'inline-block';
+    userInfo.textContent = `Hi, ${currentUser.name || currentUser.email} • `;
+    logoutBtn.onclick = () => { localStorage.removeItem('g70_current_user'); location.reload(); };
+  }
+
+  // Events WITH pictures
+  const sampleEvents = [
+    { title: "Lagos Music Fest 2026", venue: "Eko Convention Centre, Lagos", city: "Lagos", price: 15000, date: "Dec 20, 2026", img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80" },
+    { title: "Tech Summit Abuja", venue: "Transcorp Hilton, Abuja", city: "Abuja", price: 10000, date: "Jan 15, 2027", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" },
+    { title: "Afrobeats Night Live", venue: "Landmark Beach, Lagos", city: "Lagos", price: 8000, date: "Dec 27, 2026", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80" },
+    { title: "Food & Culture Festival", venue: "Muri Okunola Park, Lagos", city: "Lagos", price: 5000, date: "Jan 03, 2027", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" },
+    { title: "Comedy Night PH", venue: "Aztech Arcum, Port Harcourt", city: "Port Harcourt", price: 7000, date: "Jan 10, 2027", img: "https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=800&q=80" },
+    { title: "Startup Pitch Day", venue: "CcHub, Lagos", city: "Lagos", price: 0, date: "Jan 22, 2027", img: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80" },
+  ];
+
+  const list = document.getElementById('events');
+  const statusEl = document.getElementById('status');
+  let shown = sampleEvents;
+
+  function render(events) {
+    statusEl.textContent = events.length ? `${events.length} events found` : 'No events match your filters.';
+    list.innerHTML = events.map(e => `
+      <li class="event-card">
+        <img src="${e.img}" alt="${e.title}" loading="lazy">
+        <div class="event-body">
+          <h3>${e.title}</h3>
+          <p>📍 ${e.venue}</p>
+          <p>📅 ${e.date}</p>
+          <div class="price">${e.price === 0 ? 'FREE' : '₦' + e.price.toLocaleString()}</div>
+          <button class="book" onclick="alert('Booked: ${e.title}! (Demo)')">Book Ticket</button>
+        </div>
+      </li>`).join('');
+  }
+  render(shown);
+
+  document.getElementById('filters').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = document.getElementById('q').value.toLowerCase();
+    const city = document.getElementById('city').value;
+    const max = Number(document.getElementById('maxPrice').value || 99999999);
+    shown = sampleEvents.filter(e =>
+      (e.title.toLowerCase().includes(q) || e.venue.toLowerCase().includes(q)) &&
+      (!city || e.city === city) && e.price <= max
+    );
+    render(shown);
+  });
+</script>
+</body>
+                                                                                                                               </html>
