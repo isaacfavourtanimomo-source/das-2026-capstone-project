@@ -3,113 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group 70 Events - Find an event</title>
+<title>Group 70 Events</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#0f0f12;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .site-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#1a1a1f;border-bottom:1px solid #2a2a32;position:sticky;top:0;z-index:10}
-  .brand{font-size:22px;font-weight:800;color:#f59e0b;text-decoration:none}
-  nav{display:flex;gap:16px;align-items:center;font-size:14px}
-  nav a{color:#fff;text-decoration:none}
-  #logout-btn{background:#f59e0b;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
-  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
-  h1{font-size:34px;margin-bottom:6px}
-  .subtitle{color:#a1a1aa;margin-bottom:24px}
-  .filters{display:flex;flex-wrap:wrap;gap:12px;background:#1a1a1f;border:1px solid #2a2a32;border-radius:14px;padding:16px;margin-bottom:28px}
-  .field{flex:1;min-width:160px}
-  .field label{display:block;font-size:13px;color:#a1a1aa;margin-bottom:6px}
-  .field input,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#0f0f12;color:#fff}
-  .primary{background:#f59e0b;color:#000;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;align-self:flex-end}
-  .event-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-  .event-card{background:#1a1a1f;border:1px solid #2a2a32;border-radius:16px;overflow:hidden}
-  .event-card img{width:100%;height:180px;object-fit:cover;display:block}
-  .event-body{padding:16px}
-  .event-body h3{font-size:18px;margin-bottom:6px}
-  .event-body p{color:#a1a1aa;font-size:14px;line-height:1.5}
-  .price{color:#f59e0b;font-weight:800;margin-top:10px;font-size:16px}
-  .book{width:100%;margin-top:12px;background:#f59e0b;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
-  .status{color:#a1a1aa;margin-bottom:16px}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#0f0f12;color:#fff;font-family:system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#1a1a1f;border-bottom:1px solid #2a2a32;position:sticky;top:0;z-index:10}
+.brand{font-size:22px;font-weight:800;color:#f59e0b;text-decoration:none}nav{display:flex;gap:14px;align-items:center;font-size:14px}nav a{color:#fff;text-decoration:none}
+#logout-btn{background:#f59e0b;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}h1{font-size:32px}.sub{color:#a1a1aa;margin:6px 0 24px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;background:#1a1a1f;border:1px solid #2a2a32;border-radius:14px;padding:16px;margin-bottom:28px}
+.field{flex:1;min-width:160px}.field label{display:block;font-size:13px;color:#a1a1aa;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#0f0f12;color:#fff}
+.primary{background:#f59e0b;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;align-self:flex-end}
+.event-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.event-card{background:#1a1a1f;border:1px solid #2a2a32;border-radius:16px;overflow:hidden}.event-card img{width:100%;height:180px;object-fit:cover}
+.event-body{padding:16px}.event-body h3{font-size:18px}.event-body p{color:#a1a1aa;font-size:14px;line-height:1.5}.price{color:#f59e0b;font-weight:800;margin-top:8px}
+.book{width:100%;margin-top:12px;background:#f59e0b;border:none;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+.cat{border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cat.sold{opacity:.6}.badge{background:#ef4444;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:700}.badge.ok{background:#22c55e}
+.waitlist{background:transparent;color:#f59e0b;border:1px solid #f59e0b;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.my-tickets{background:#1a1a1f;border:1px solid #f59e0b;border-radius:14px;padding:16px;margin-bottom:24px}.my-tickets h2{margin-bottom:10px}
+.ticket{border:1px solid #333;border-radius:12px;padding:14px;margin-bottom:12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}.ticket p{font-size:14px;color:#d4d4d8;line-height:1.6}
+.ticket img{width:90px;height:90px;border-radius:8px;background:#fff}.small{font-size:13px;color:#a1a1aa}
+.btn{padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}.btn-gold{background:#f59e0b}.btn-red{background:#ef4444;color:#fff}.btn-grey{background:#333;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-box{background:#1a1a1f;border:1px solid #2a2a32;border-radius:16px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal-box input,.modal-box select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f12;color:#fff;margin:8px 0 14px}
+.row{display:flex;gap:10px}.row>*{flex:1}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="/">🎟️ Group 70 Events</a>
-  <nav>
-    <span id="user-info"></span>
-    <a id="login-link" href="/login.html">Log in</a>
-    <button id="logout-btn" type="button" style="display:none">Log out</button>
-  </nav>
-</header>
+<header><a class="brand" href="/">🎟️ Group 70 Events</a><nav><span id="user-info"></span><a id="login-link" href="/login.html">Log in</a><button id="logout-btn" style="display:none">Log out</button></nav></header>
 <main>
-  <h1>Find an event</h1>
-  <p class="subtitle">Concerts, conferences & parties near you — book in seconds.</p>
-
-  <form id="filters" class="filters">
-    <div class="field"><label for="q">Search events</label><input id="q" name="q" type="search" placeholder="Title or venue"></div>
-    <div class="field"><label for="city">City</label><select id="city" name="city"><option value="">All cities</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
-    <div class="field"><label for="maxPrice">Maximum price (₦)</label><input id="maxPrice" name="maxPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 10000"></div>
-    <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="date">Date</option><option value="price">Price</option><option value="availability">Availability</option></select></div>
-    <button type="submit" class="primary">Apply</button>
-  </form>
-
-  <p id="status" role="status" class="status"></p>
-  <ul id="events" class="event-list"></ul>
+<h1>Find an event</h1><p class="sub">Select a ticket category — sold-out categories are disabled.</p>
+<div id="my-tickets-box" class="my-tickets" style="display:none"><h2>🎫 My Tickets</h2><div id="my-tickets"></div></div>
+<form id="filters" class="filters"><div class="field"><label>Search</label><input id="q" type="search" placeholder="Title or venue"></div><div class="field"><label>City</label><select id="city"><option value="">All</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div><div class="field"><label>Max price (₦)</label><input id="maxPrice" type="number" placeholder="e.g. 15000"></div><button class="primary" type="submit">Apply</button></form>
+<p id="status" class="small"></p><ul id="events" class="event-list"></ul>
 </main>
 
+<!-- BOOKING MODAL -->
+<div id="modal" class="modal"><div class="modal-box">
+<h3 id="m-title">Book Tickets</h3><p id="m-info" class="small"></p>
+<div id="m-cats"></div>
+<label>Quantity (max 10 per booking)</label><input id="qty" type="number" min="1" max="10" value="1">
+<p id="m-total" style="color:#f59e0b;font-weight:800"></p><p id="m-error" style="color:#ff6b6b;font-size:13px"></p>
+<div class="row"><button class="btn btn-grey" onclick="closeModal()">Cancel</button><button class="btn btn-gold" onclick="goCheckout()">Proceed to Checkout →</button></div>
+</div></div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout" class="modal"><div class="modal-box">
+<h3>Order Summary</h3><div id="c-summary" style="font-size:14px;line-height:1.8;color:#d4d4d8"></div>
+<label>Card (demo — use 4242...)</label><input id="card" value="4242 4242 4242 4242">
+<div class="row"><input placeholder="MM/YY" value="12/28"><input placeholder="CVC" value="123"></div>
+<div class="row"><button class="btn btn-grey" onclick="closeCheckout()">Back</button><button class="btn btn-gold" onclick="payNow()">Pay Now</button></div>
+</div></div>
+
+<!-- CANCEL MODAL -->
+<div id="cancelModal" class="modal"><div class="modal-box">
+<h3>Review Cancellation</h3><div id="cancel-info" style="font-size:14px;line-height:1.8;color:#d4d4d8"></div>
+<p style="color:#f59e0b;font-weight:800" id="cancel-refund"></p><p class="small">Refund policy: 50% refund — e.g. ₦125,000 booking → ₦62,500 refund.</p>
+<div class="row" style="margin-top:14px"><button class="btn btn-grey" onclick="closeCancel()">Keep Booking</button><button class="btn btn-red" onclick="doCancel()">Confirm Cancellation</button></div>
+</div></div>
+
 <script>
-  // Header login state - works with new login.html
-  const loginLink = document.getElementById('login-link');
-  const logoutBtn = document.getElementById('logout-btn');
-  const userInfo = document.getElementById('user-info');
-  const currentUser = JSON.parse(localStorage.getItem('g70_current_user') || 'null');
-  if (currentUser) {
-    loginLink.style.display = 'none';
-    logoutBtn.style.display = 'inline-block';
-    userInfo.textContent = `Hi, ${currentUser.name || currentUser.email} • `;
-    logoutBtn.onclick = () => { localStorage.removeItem('g70_current_user'); location.reload(); };
-  }
+let currentUser=JSON.parse(localStorage.getItem('g70_current_user')||'null');
+const loginLink=document.getElementById('login-link'),logoutBtn=document.getElementById('logout-btn'),userInfo=document.getElementById('user-info');
+if(currentUser){loginLink.style.display='none';logoutBtn.style.display='inline-block';userInfo.textContent=`Hi, ${currentUser.name||currentUser.email} • `;logoutBtn.onclick=()=>{localStorage.removeItem('g70_current_user');location.reload();};}
 
-  // Events WITH pictures
-  const sampleEvents = [
-    { title: "Lagos Music Fest 2026", venue: "Eko Convention Centre, Lagos", city: "Lagos", price: 15000, date: "Dec 20, 2026", img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80" },
-    { title: "Tech Summit Abuja", venue: "Transcorp Hilton, Abuja", city: "Abuja", price: 10000, date: "Jan 15, 2027", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" },
-    { title: "Afrobeats Night Live", venue: "Landmark Beach, Lagos", city: "Lagos", price: 8000, date: "Dec 27, 2026", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80" },
-    { title: "Food & Culture Festival", venue: "Muri Okunola Park, Lagos", city: "Lagos", price: 5000, date: "Jan 03, 2027", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" },
-    { title: "Comedy Night PH", venue: "Aztech Arcum, Port Harcourt", city: "Port Harcourt", price: 7000, date: "Jan 10, 2027", img: "https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=800&q=80" },
-    { title: "Startup Pitch Day", venue: "CcHub, Lagos", city: "Lagos", price: 0, date: "Jan 22, 2027", img: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80" },
-  ];
+// EVENTS - matches your PDF example for Event 1
+let events=[
+{id:1,title:"Lagos Music Fest 2026",venue:"Eko Convention Centre, Lagos",city:"Lagos",date:"Dec 20, 2026",img:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",cats:[{name:"General Admission",price:12500,avail:23},{name:"Front Stage",price:25000,avail:0}]},
+{id:2,title:"Tech Summit Abuja",venue:"Transcorp Hilton, Abuja",city:"Abuja",date:"Jan 15, 2027",img:"https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",cats:[{name:"General Admission",price:10000,avail:40},{name:"Front Stage",price:20000,avail:5}]},
+{id:3,title:"Afrobeats Night Live",venue:"Landmark Beach, Lagos",city:"Lagos",date:"Dec 27, 2026",img:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80",cats:[{name:"General Admission",price:8000,avail:30},{name:"Front Stage",price:15000,avail:0}]},
+];
+function getTickets(){return JSON.parse(localStorage.getItem('g70_tickets')||'[]');}
+function saveTickets(t){localStorage.setItem('g70_tickets',JSON.stringify(t));renderMyTickets();render();}
 
-  const list = document.getElementById('events');
-  const statusEl = document.getElementById('status');
-  let shown = sampleEvents;
+function render(){
+  const q=document.getElementById('q').value.toLowerCase(),city=document.getElementById('city').value,max=Number(document.getElementById('maxPrice').value||99999999);
+  const list=events.filter(e=>(e.title.toLowerCase().includes(q)||e.venue.toLowerCase().includes(q))&&(!city||e.city===city)&&Math.min(...e.cats.map(c=>c.price))<=max);
+  document.getElementById('status').textContent=list.length+' events found';
+  document.getElementById('events').innerHTML=list.map(e=>`
+  <li class="event-card"><img src="${e.img}"><div class="event-body"><h3>${e.title}</h3><p>📍 ${e.venue}</p><p>📅 ${e.date}</p>
+  ${e.cats.map(c=>`<div class="cat ${c.avail===0?'sold':''}"><span><b>${c.name}</b><br><span class="small">₦${c.price.toLocaleString()} • ${c.avail===0?'Sold Out':c.avail+' available'}</span></span>${c.avail===0?'<span class="badge">SOLD OUT</span>':'<span class="badge ok">Available</span>'}</span></div>`).join('')}
+  <button class="book" onclick="openBooking(${e.id})">Select Tickets</button></div></li>`).join('');
+}
+render();
+document.getElementById('filters').addEventListener('submit',e=>{e.preventDefault();render();});
 
-  function render(events) {
-    statusEl.textContent = events.length ? `${events.length} events found` : 'No events match your filters.';
-    list.innerHTML = events.map(e => `
-      <li class="event-card">
-        <img src="${e.img}" alt="${e.title}" loading="lazy">
-        <div class="event-body">
-          <h3>${e.title}</h3>
-          <p>📍 ${e.venue}</p>
-          <p>📅 ${e.date}</p>
-          <div class="price">${e.price === 0 ? 'FREE' : '₦' + e.price.toLocaleString()}</div>
-          <button class="book" onclick="alert('Booked: ${e.title}! (Demo)')">Book Ticket</button>
-        </div>
-      </li>`).join('');
-  }
-  render(shown);
-
-  document.getElementById('filters').addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const q = document.getElementById('q').value.toLowerCase();
-    const city = document.getElementById('city').value;
-    const max = Number(document.getElementById('maxPrice').value || 99999999);
-    shown = sampleEvents.filter(e =>
-      (e.title.toLowerCase().includes(q) || e.venue.toLowerCase().includes(q)) &&
-      (!city || e.city === city) && e.price <= max
-    );
-    render(shown);
-  });
+let selEvent=null,selCat=null;
+function openBooking(id){
+  if(!currentUser){alert('Please log in first to book.');location.href='/login.html';return;}
+  selEvent=events.find(e=>e.id===id); selCat=selEvent.cats.find(c=>c.avail>0);
+  document.getElementById('m-title').textContent='Book: '+selEvent.title;
+  document.getElementById('m-info').textContent=selEvent.venue+' • '+selEvent.date;
+  document.getElementById('m-cats').innerHTML=selEvent.cats.map((c,i)=>`
+    <div class="cat ${c.avail===0?'sold':''}">
+      <label style="flex:1;cursor:${c.avail===0?'not-allowed':'pointer'}"><input type="radio" name="cat" value="${i}" ${c.avail===0?'disabled':''} ${selCat===c?'checked':''} onchange="selCat=selEvent.cats[${i}];updateTotal()"> <b>${c.name}</b> — ₦${c.price.toLocaleString()} ${c.avail===0?'<span class="badge">SOLD OUT</span>':`(${c.avail} available)`}</label>
+      ${c.avail===0?`<button class="waitlist" onclick="alert('Added to waitlist for ${c.name}! We will notify you if tickets become available.')">Join Waitlist</button>`:''}
+    </div>`).join('');
+  document.getElementById('qty').value=1;document.getElementById('m-error').textContent='';updateTotal();
+  document.getElementById('modal').style.display='flex';
+}
+function updateTotal(){
+  if(!selCat)return;const qty=Number(document.getElementById('qty').value||1);
+  document.getElementById('m-total').textContent=`Total: ₦${(selCat.price*qty).toLocaleString()} (${qty} × ₦${selCat.price.toLocaleString()} ${selCat.name})`;
+  document.getElementById('m-error').textContent=qty>10?'⚠️ Limit: max 10 tickets per booking.':qty>selCat.avail?`⚠️ Only ${selCat.avail} tickets available in this category.`:'';
+}
+document.getElementById('qty').addEventListener('input',updateTotal);
+function closeModal(){document.getElementById('modal').style.display='none';}
+function goCheckout(){
+  const qty=Number(document.getElementById('qty').value);
+  if(!qty||qty<1)return document.getElementById('m-error').textContent='Enter at least 1 ticket';
+  if(qty>10)return document.getElementById('m-error').textContent='Limit: max 10 tickets per booking.';
+  if(qty>selCat.avail)return document.getElementById('m-error').textContent=`Only ${selCat.avail} tickets available in ${selCat.name}.`;
+  document.getElementById('c-summary').innerHTML=`Event: <b>${selEvent.title}</b><br>Category: <b>${selCat.name}</b><br>Quantity: <b>${qty}</b><br>Price: ₦${selCat.price.toLocaleString()}<br><b>Total: ₦${(selCat.price*qty).toLocaleString()}</b>`;
+  closeModal();document.getElementById('checkout').style.display='flex';
+}
+function closeCheckout(){document.getElementById('checkout').style.display='none';}
+function payNow(){
+  const qty=Number(document.getElementById('qty').value),total=selCat.price*qty;
+  const ref='YE'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
+  // Example from PDF: YE25P4UP
+  const t=getTickets();t.push({id:Date.now(),event:selEvent.title,cat:selCat.name,qty,total,ref,status:'Paid',date:selEvent.date});
+  selCat.avail-=qty; // inventory updates
+  saveTickets(t);closeCheckout();
+  alert(`Payment successful! Booking ${ref} — ₦${total.toLocaleString()}. See My Tickets for your QR code.`);
+}
+function renderMyTickets(){
+  const t=getTickets(),box=document.getElementById('my-tickets-box'),el=document.getElementById('my-tickets');
+  if(!t.length){box.style.display='none';return;}box.style.display='block';
+  el.innerHTML=t.map(x=>`<div class="ticket"><div><b>${x.event}</b> — ${x.cat}<br>Qty: ${x.qty} • Paid: ₦${x.total.toLocaleString()}<br>Ref: <b>${x.ref}</b> • Status: <b style="color:${x.status==='Refunded'?'#ef4444':'#22c55e'}">${x.status}</b>${x.status==='Refunded'?`<br>Refunded: ₦${x.refund.toLocaleString()}`:''}<br>${x.status==='Paid'?`<button class="btn btn-red" style="margin-top:8px" onclick="openCancel(${x.id})">Review Cancellation</button>`:''}</div><div><img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${x.ref}" alt="QR"><p class="small" style="text-align:center">Scan QR</p></div></div>`).join('');
+}
+renderMyTickets();
+let cancelId=null;
+function openCancel(id){
+  const t=getTickets().find(x=>x.id===id);cancelId=id;
+  const refund=Math.floor(t.total*0.5); // 50% partial refund like PDF: 125000 -> 62500
+  document.getElementById('cancel-info').innerHTML=`Booking: <b>${t.event}</b><br>Category: ${t.cat} • Qty: ${t.qty}<br>Amount paid: ₦${t.total.toLocaleString()}<br>Booking Ref: ${t.ref}<br>Status: ${t.status}`;
+  document.getElementById('cancel-refund').textContent=`Proposed refund: ₦${refund.toLocaleString()}`;
+  document.getElementById('cancelModal').style.display='flex';
+}
+function closeCancel(){document.getElementById('cancelModal').style.display='none';}
+function doCancel(){
+  let t=getTickets();const item=t.find(x=>x.id===cancelId);item.status='Refunded';item.refund=Math.floor(item.total*0.5);
+  saveTickets(t);closeCancel();alert(`Cancelled. Refund of ₦${item.refund.toLocaleString()} processed. Status: Refunded.`);
+}
 </script>
 </body>
-                                                                                                                               </html>
+ </html>
