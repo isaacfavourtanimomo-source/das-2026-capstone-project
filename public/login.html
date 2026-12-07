@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in / Sign up</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <main>
+    <h1>Log in or Sign up</h1>
+    <p id="error" style="color:red"></p>
+
+    <form id="auth-form">
+      <div id="name-field" style="display:none">
+        <label>Name <input id="name" type="text"></label>
+      </div>
+      <label>Email <input id="email" type="email" required></label>
+      <label>Password <input id="password" type="password" required minlength="8"></label>
+      <label>Role
+        <select id="role">
+          <option value="attendee">Attendee</option>
+          <option value="organizer">Organizer</option>
+        </select>
+      </label>
+      <button type="submit" id="submit-btn">Log in</button>
+    </form>
+
+    <button id="toggle-btn" type="button">Need an account? Sign up</button>
+    <p><a href="/">← Back to events</a></p>
+  </main>
+  <script type="module" src="/js/pages/auth.js"></script>
+</body>
+  </html>
