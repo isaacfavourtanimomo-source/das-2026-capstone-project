@@ -90,4 +90,4 @@ export async function createBooking({ tierId, quantity }) {
 
 export async function pay(reference, paymentToken) {
   return request(`/bookings/${reference}/pay`, { method: 'POST', body: { paymentToken }, auth: true });
-  }
+  
