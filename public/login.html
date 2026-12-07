@@ -1,34 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log in / Sign up</title>
-  <link rel="stylesheet" href="/css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in / Sign up</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0f12;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  main{background:#1a1a1f;border:1px solid #2a2a32;border-radius:16px;width:100%;max-width:420px;padding:28px}
+  h1{font-size:26px;margin-bottom:6px}
+  .sub{color:#a1a1aa;font-size:14px;margin-bottom:20px}
+  label{display:block;font-size:14px;margin-bottom:14px;color:#d4d4d8}
+  input,select{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f12;color:#fff;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:#f59e0b}
+  button{width:100%;padding:13px;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+  #submit-btn{background:#f59e0b;color:#000;margin-top:4px}
+  #toggle-btn{background:transparent;color:#f59e0b;margin-top:12px}
+  #error{color:#ff6b6b;font-size:14px;min-height:20px;margin-bottom:10px}
+  #success{color:#4ade80;font-size:14px;min-height:20px;margin-bottom:10px}
+  a{color:#a1a1aa;font-size:14px;text-decoration:none}
+  .back{display:block;text-align:center;margin-top:16px}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Log in or Sign up</h1>
-    <p id="error" style="color:red"></p>
+<main>
+  <h1 id="title">Log in</h1>
+  <p class="sub">Welcome back to Group 70 Events</p>
+  <p id="error"></p>
+  <p id="success"></p>
 
-    <form id="auth-form">
-      <div id="name-field" style="display:none">
-        <label>Name <input id="name" type="text"></label>
-      </div>
-      <label>Email <input id="email" type="email" required></label>
-      <label>Password <input id="password" type="password" required minlength="8"></label>
-      <label>Role
-        <select id="role">
-          <option value="attendee">Attendee</option>
-          <option value="organizer">Organizer</option>
-        </select>
-      </label>
-      <button type="submit" id="submit-btn">Log in</button>
-    </form>
+  <form id="auth-form">
+    <div id="name-field" style="display:none">
+      <label>Name <input id="name" type="text" placeholder="Your full name"></label>
+    </div>
+    <label>Email <input id="email" type="email" required placeholder="you@email.com"></label>
+    <label>Password <input id="password" type="password" required minlength="8" placeholder="Min 8 characters"></label>
+    <label>Role
+      <select id="role">
+        <option value="attendee">Attendee</option>
+        <option value="organizer">Organizer</option>
+      </select>
+    </label>
+    <button type="submit" id="submit-btn">Log in</button>
+  </form>
 
-    <button id="toggle-btn" type="button">Need an account? Sign up</button>
-    <p><a href="/">← Back to events</a></p>
-  </main>
-  <script type="module" src="/js/pages/auth.js"></script>
+  <button id="toggle-btn" type="button">Need an account? Sign up</button>
+  <a class="back" href="/">← Back to events</a>
+</main>
+
+<script>
+  let isSignup = false;
+  const title = document.getElementById('title');
+  const submitBtn = document.getElementById('submit-btn');
+  const toggleBtn = document.getElementById('toggle-btn');
+  const nameField = document.getElementById('name-field');
+  const errorEl = document.getElementById('error');
+  const successEl = document.getElementById('success');
+
+  toggleBtn.addEventListener('click', () => {
+    isSignup = !isSignup;
+    title.textContent = isSignup ? 'Sign up' : 'Log in';
+    submitBtn.textContent = isSignup ? 'Create account' : 'Log in';
+    toggleBtn.textContent = isSignup ? 'Already have an account? Log in' : 'Need an account? Sign up';
+    nameField.style.display = isSignup ? 'block' : 'none';
+    errorEl.textContent = ''; successEl.textContent = '';
+  });
+
+  document.getElementById('auth-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorEl.textContent = ''; successEl.textContent = '';
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    const name = document.getElementById('name').value.trim();
+    const role = document.getElementById('role').value;
+
+    if (password.length < 8) { errorEl.textContent = 'Password must be at least 8 characters.'; return; }
+    if (isSignup && !name) { errorEl.textContent = 'Please enter your name.'; return; }
+
+    const users = JSON.parse(localStorage.getItem('g70_users') || '{}');
+
+    if (isSignup) {
+      if (users[email]) { errorEl.textContent = 'Account already exists. Please log in.'; return; }
+      users[email] = { name, password, role };
+      localStorage.setItem('g70_users', JSON.stringify(users));
+      successEl.textContent = 'Account created! You can now log in.';
+      isSignup = false;
+      title.textContent = 'Log in'; submitBtn.textContent = 'Log in';
+      toggleBtn.textContent = 'Need an account? Sign up';
+      nameField.style.display = 'none';
+    } else {
+      const user = users[email];
+      if (!user || user.password !== password) { errorEl.textContent = 'Wrong email or password.'; return; }
+      localStorage.setItem('g70_current_user', JSON.stringify({ email, name: user.name, role: user.role }));
+      successEl.textContent = 'Logged in! Redirecting...';
+      setTimeout(() => window.location.href = '/', 800);
+    }
+  });
+</script>
 </body>
-  </html>
+                   </html>
