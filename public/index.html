@@ -9,7 +9,12 @@
   <body>
     <header class="site-header">
       <a class="brand" href="/">Event Ticketing</a>
-      <a href="/docs">API docs</a>
+      <nav>
+        <a href="/docs">API docs</a>
+        <span id="user-info"></span>
+        <a id="login-link" href="/login.html">Log in</a>
+        <button id="logout-btn" type="button" style="display:none">Log out</button>
+      </nav>
     </header>
     <main>
       <h1>Find an event</h1>
@@ -42,5 +47,22 @@
       <ul id="events" class="event-list"></ul>
     </main>
     <script type="module" src="/js/pages/home.js"></script>
+    <script type="module">
+      import { getCurrentUser, isLoggedIn, logout } from '/js/api.js';
+      const loginLink = document.getElementById('login-link');
+      const logoutBtn = document.getElementById('logout-btn');
+      const userInfo = document.getElementById('user-info');
+
+      if (isLoggedIn()) {
+        const user = getCurrentUser();
+        loginLink.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        if (user) userInfo.textContent = `Hi, ${user.name || user.email} • `;
+        logoutBtn.addEventListener('click', () => {
+          logout();
+          window.location.reload();
+        });
+      }
+    </script>
   </body>
-</html>
+  </html>
